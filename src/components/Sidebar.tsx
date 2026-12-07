@@ -1,5 +1,6 @@
 import { Link, useLocation } from "react-router-dom";
 import { cn } from "@/lib/utils";
+import { useLogout } from "@/hooks/useLogout";
 import {
   LayoutDashboard, BookOpen, Tags, Users, ArrowRightLeft, RotateCcw,
   User, LogOut, Library, X,
@@ -24,6 +25,7 @@ export function Sidebar({ role, open, onClose }: { role: "admin" | "student"; op
   const items = role === "admin" ? adminItems : studentItems;
   const location = useLocation();
   const pathname = location.pathname;
+  const logout = useLogout(role);
 
   return (
     <>
@@ -75,13 +77,14 @@ export function Sidebar({ role, open, onClose }: { role: "admin" | "student"; op
         </nav>
 
         <div className="border-t border-sidebar-border p-3">
-          <Link
-            to="/"
-            className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-sidebar-foreground/80 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
+          <button
+            type="button"
+            onClick={logout}
+            className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-sidebar-foreground/80 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
           >
             <LogOut className="h-4 w-4" />
             Logout
-          </Link>
+          </button>
         </div>
       </aside>
     </>

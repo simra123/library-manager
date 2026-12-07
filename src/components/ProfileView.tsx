@@ -1,4 +1,3 @@
-
 import { useEffect, useRef, useState } from "react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -41,7 +40,7 @@ export function ProfileView({ role }: { role: "admin" | "student" }) {
   }, [hydrated, userId]);
 
   const stored = userId ? profiles[userId] : undefined;
-  const p = stored ?? initial;
+  const p = initial;
 
   const [name, setName] = useState(p.name);
   const [email, setEmail] = useState(p.email);
@@ -125,9 +124,7 @@ export function ProfileView({ role }: { role: "admin" | "student" }) {
       toast.success("Profile updated successfully");
     } catch (error) {
       toast.error(
-        error instanceof Error
-          ? error.message
-          : "Unable to update profile"
+        error instanceof Error ? error.message : "Unable to update profile",
       );
     } finally {
       setSaving(false);
@@ -162,9 +159,7 @@ export function ProfileView({ role }: { role: "admin" | "student" }) {
 
           <div className="flex-1">
             <h2 className="text-lg font-semibold">{name || "—"}</h2>
-            <p className="text-sm text-muted-foreground">
-              {email || "—"}
-            </p>
+            <p className="text-sm text-muted-foreground">{email || "—"}</p>
 
             <div className="mt-2 flex gap-2">
               <Button

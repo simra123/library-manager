@@ -14,6 +14,7 @@ type State = { profiles: Record<string, Profile> };
 type Actions = {
   updateProfile: (userId: string, patch: Partial<Profile>) => void;
   ensureProfile: (userId: string, initial: Profile) => void;
+  clearProfiles: () => void;
 };
 
 const noopStorage: Storage = {
@@ -47,6 +48,7 @@ export const useProfileStore = create<State & Actions>()(
           set((s) => ({ profiles: { ...s.profiles, [userId]: initial } }));
         }
       },
+      clearProfiles: () => set({ profiles: {} }),
     }),
     {
       name: "libraryhub-profiles",
@@ -64,7 +66,6 @@ export function useProfileHydrated(): boolean {
     const unsubFinish = useProfileStore.persist.onFinishHydration(() =>
       setHydrated(true),
     );
-    if (useProfileStore.persist.hasHydrated()) setHydrated(true);
     return () => {
       unsubFinish();
     };

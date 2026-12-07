@@ -1,5 +1,6 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
+import { useProfileStore } from "@/store/profileStore";
 
 export type AuthUser = {
   role: "admin" | "student";
@@ -24,7 +25,14 @@ export const useAuthStore = create<State & Actions>()(
       currentUser: null,
       token: null,
       setSession: (currentUser, token) => set({ currentUser, token }),
-      logout: () => set({ currentUser: null, token: null }),
+      logout: () => {
+        set({ currentUser: null, token: null });
+        useProfileStore.getState().clearProfiles();
+
+        // Remove persisted user data as well as clearing the in-memory stores.
+        useAuthStore.persist.clearStorage();
+        useProfileStore.persist.clearStorage();
+      },
     }),
     { name: "libraryhub-auth" },
   ),
