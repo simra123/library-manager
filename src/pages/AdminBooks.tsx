@@ -90,20 +90,6 @@ function AdminBooks() {
   const [editing, setEditing] = useState<Book | null>(null);
   const [toDelete, setToDelete] = useState<Book | null>(null);
 
-  // Convert backend book response into frontend format
-  const mapBook = (b: ApiBook): Book => ({
-    id: b.Id,
-    title: b.Title,
-    author: b.Author || "",
-    category_id: b.CategoryId,
-    category:
-      b.CategoryName ||
-      cats.find((c) => c.id === b.CategoryId)?.name ||
-      "Uncategorized",
-    quantity: Number(b.Quantity),
-    available: Number(b.Available),
-  });
-
   // GET: Fetch books and categories
   const fetchData = async () => {
     try {
