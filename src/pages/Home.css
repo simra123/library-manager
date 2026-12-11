@@ -153,7 +153,9 @@
 
 .landing-testimonials { padding-top: 38px; padding-bottom: 95px; background: #fff; }
 .landing-testimonial-row { display: grid; grid-template-columns: 42px minmax(0, 760px) 42px; justify-content: center; gap: 28px; align-items: center; margin-top: 28px; }
-.landing-testimonial-row > button { display: grid; width: 40px; height: 40px; place-items: center; border: 1px solid #8bbde7; border-radius: 50%; color: var(--landing-blue); background: #fff; box-shadow: 0 8px 15px rgba(21, 97, 161, .12); }
+.landing-testimonial-row > button { display: grid; width: 40px; height: 40px; place-items: center; border: 1px solid #8bbde7; border-radius: 50%; color: var(--landing-blue); background: #fff; box-shadow: 0 8px 15px rgba(21, 97, 161, .12); cursor: pointer; transition: color .2s ease, background .2s ease, transform .2s ease; }
+.landing-testimonial-row > button:hover { color: #fff; background: var(--landing-blue); transform: translateY(-2px); }
+.landing-testimonial-row > button:focus-visible, .landing-slider-dots button:focus-visible { outline: 3px solid rgba(8, 106, 203, .3); outline-offset: 3px; }
 .landing-testimonial-row > button svg { width: 20px; height: 20px; }
 .landing-testimonial-card { display: grid; grid-template-columns: 42px 1fr 1px 56px 130px; gap: 18px; align-items: center; min-height: 110px; padding: 20px 32px; border: 1px solid #deebf5; border-radius: 20px; background: #fff; box-shadow: 0 15px 32px rgba(41, 101, 150, .14); }
 .landing-testimonial-card > svg { align-self: start; width: 31px; height: 31px; color: var(--landing-blue); fill: rgba(8, 106, 203, .15); }
@@ -163,8 +165,9 @@
 .landing-testimonial-card h3 { margin: 0 0 2px; font-size: 14px; }
 .landing-testimonial-card span { color: var(--landing-muted); font-size: 12px; }
 .landing-slider-dots { display: flex; justify-content: center; gap: 9px; margin-top: 15px; }
-.landing-slider-dots span { width: 10px; height: 10px; border-radius: 50%; background: #cfe3f5; }
-.landing-slider-dots span.active { background: var(--landing-blue); }
+.landing-slider-dots button { width: 10px; height: 10px; padding: 0; border: 0; border-radius: 50%; background: #cfe3f5; cursor: pointer; transition: background .2s ease, transform .2s ease; }
+.landing-slider-dots button:hover { transform: scale(1.2); }
+.landing-slider-dots button.active { background: var(--landing-blue); }
 
 .landing-footer { position: relative; padding: 84px 0 25px; overflow: hidden; color: #fff; background: linear-gradient(135deg, #07366c, #041e43 70%); }
 .landing-footer-wave { position: absolute; top: -64px; left: -2%; width: 104%; height: 110px; border-radius: 50% 50% 0 0; background: #fff; transform: rotate(-1deg); }
@@ -173,9 +176,6 @@
 .landing-footer .landing-brand { margin-bottom: 6px; color: #fff; font-size: 21px; }
 .landing-footer-about > strong { display: block; margin-bottom: 13px; font-size: 12px; }
 .landing-footer-about > p { max-width: 260px; margin: 0; color: #d7e5f5; font-size: 13px; line-height: 1.45; }
-.landing-socials { display: flex; gap: 12px; margin-top: 17px; }
-.landing-socials a { display: grid; width: 28px; height: 28px; place-items: center; border-radius: 50%; color: #0b3769; background: #fff; }
-.landing-socials svg { width: 15px; height: 15px; }
 .landing-footer-column { display: flex; flex-direction: column; gap: 10px; padding-left: 28px; border-left: 1px solid rgba(222, 237, 251, .65); }
 .landing-footer-column h3 { margin: 0 0 3px; font-size: 15px; }
 .landing-footer-column a, .landing-footer-column span { color: #e2edf8; font-size: 13px; }
@@ -246,8 +246,8 @@
   .landing-floating-book svg { width: 34px; height: 34px; }
   .landing-centered-heading h2::before, .landing-centered-heading h2::after { display: none; }
   .landing-benefits-copy h2 { font-size: 31px; }
-  .landing-testimonial-row { grid-template-columns: 1fr; }
-  .landing-testimonial-row > button { display: none; }
+  .landing-testimonial-row { grid-template-columns: 36px minmax(0, 1fr) 36px; gap: 8px; }
+  .landing-testimonial-row > button { width: 36px; height: 36px; }
   .landing-testimonial-card { padding: 20px; }
   .landing-footer { padding-top: 70px; }
   .landing-footer-grid { grid-template-columns: 1fr; }

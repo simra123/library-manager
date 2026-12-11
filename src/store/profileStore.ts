@@ -5,9 +5,9 @@ import { persist, createJSONStorage } from "zustand/middleware";
 export type Profile = {
   name: string;
   email: string;
-  phone: string;
-  department?: string;
-  avatar: string; 
+  // phone: string;
+  // department?: string;
+  // avatar: string;
 };
 
 type State = { profiles: Record<string, Profile> };
@@ -38,7 +38,12 @@ export const useProfileStore = create<State & Actions>()(
           profiles: {
             ...s.profiles,
             [userId]: {
-              ...(s.profiles[userId] ?? { name: "", email: "", phone: "", avatar: "" }),
+              ...(s.profiles[userId] ?? {
+                name: "",
+                email: "",
+                phone: "",
+                avatar: "",
+              }),
               ...patch,
             },
           },
@@ -59,8 +64,8 @@ export const useProfileStore = create<State & Actions>()(
 );
 
 export function useProfileHydrated(): boolean {
-  const [hydrated, setHydrated] = useState(
-    () => useProfileStore.persist.hasHydrated(),
+  const [hydrated, setHydrated] = useState(() =>
+    useProfileStore.persist.hasHydrated(),
   );
   useEffect(() => {
     const unsubFinish = useProfileStore.persist.onFinishHydration(() =>

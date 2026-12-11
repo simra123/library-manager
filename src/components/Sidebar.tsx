@@ -13,7 +13,6 @@ const adminItems = [
   { to: "/admin/students", label: "Students", icon: Users },
   { to: "/admin/issue", label: "Issue Book", icon: ArrowRightLeft },
   { to: "/admin/return", label: "Return Book", icon: RotateCcw },
-  { to: "/admin/profile", label: "Profile", icon: User },
 ];
 
 const studentItems = [

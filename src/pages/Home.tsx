@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import {
   ArrowLeftRight,
@@ -11,9 +12,7 @@ import {
   Headphones,
   Library,
   LockKeyhole,
-  Mail,
   MapPin,
-  Phone,
   Quote,
   RefreshCw,
   Search,
@@ -48,6 +47,27 @@ const benefits = [
   { icon: Headphones, title: "24/7 Support", description: "We're here to help anytime." },
 ];
 
+const testimonials = [
+  {
+    quote: "LibraryHub has made it so easy to find and borrow books. The interface is simple and super helpful!",
+    name: "Ayesha Khan",
+    role: "Student",
+    initials: "AK",
+  },
+  {
+    quote: "Keeping track of issued books and due dates is much faster now. Everything I need is in one clear dashboard.",
+    name: "Bilal Ahmed",
+    role: "Library Assistant",
+    initials: "BA",
+  },
+  {
+    quote: "The search and borrowing process feels effortless. I can quickly see what is available without waiting in line.",
+    name: "Sara Malik",
+    role: "Student",
+    initials: "SM",
+  },
+];
+
 function Brand() {
   return (
     <Link to="/" className="landing-brand" aria-label="LibraryHub home">
@@ -58,6 +78,17 @@ function Brand() {
 }
 
 export default function Home() {
+  const [testimonialIndex, setTestimonialIndex] = useState(0);
+  const testimonial = testimonials[testimonialIndex];
+
+  const showPreviousTestimonial = () => {
+    setTestimonialIndex((current) => (current - 1 + testimonials.length) % testimonials.length);
+  };
+
+  const showNextTestimonial = () => {
+    setTestimonialIndex((current) => (current + 1) % testimonials.length);
+  };
+
   return (
     <div className="landing-page">
       <header className="landing-header">
@@ -174,17 +205,28 @@ export default function Home() {
           <div className="landing-container">
             <div className="landing-centered-heading"><h2>What Our Users Say</h2><p>Trusted by students and educators</p></div>
             <div className="landing-testimonial-row">
-              <button type="button" aria-label="Previous testimonial"><ChevronLeft /></button>
-              <article className="landing-testimonial-card">
+              <button type="button" aria-label="Previous testimonial" onClick={showPreviousTestimonial}><ChevronLeft aria-hidden="true" /></button>
+              <article className="landing-testimonial-card" aria-live="polite">
                 <Quote aria-hidden="true" />
-                <p>LibraryHub has made it so easy to find and borrow books. The interface is simple and super helpful!</p>
+                <p>{testimonial.quote}</p>
                 <div className="landing-testimonial-divider" />
-                <div className="landing-avatar" aria-hidden="true">AK</div>
-                <div><h3>Ayesha Khan</h3><span>Student</span></div>
+                <div className="landing-avatar" aria-hidden="true">{testimonial.initials}</div>
+                <div><h3>{testimonial.name}</h3><span>{testimonial.role}</span></div>
               </article>
-              <button type="button" aria-label="Next testimonial"><ChevronRight /></button>
+              <button type="button" aria-label="Next testimonial" onClick={showNextTestimonial}><ChevronRight aria-hidden="true" /></button>
             </div>
-            <div className="landing-slider-dots" aria-hidden="true"><span className="active" /><span /><span /></div>
+            <div className="landing-slider-dots" aria-label="Choose a testimonial">
+              {testimonials.map(({ name }, index) => (
+                <button
+                  type="button"
+                  className={index === testimonialIndex ? "active" : ""}
+                  aria-label={`Show testimonial from ${name}`}
+                  aria-current={index === testimonialIndex ? "true" : undefined}
+                  onClick={() => setTestimonialIndex(index)}
+                  key={name}
+                />
+              ))}
+            </div>
           </div>
         </section>
       </main>
@@ -197,12 +239,6 @@ export default function Home() {
               <Brand />
               <strong>Smart Library. Smarter Future.</strong>
               <p>A modern library management system designed for easy access and better management.</p>
-              <div className="landing-socials">
-                <a href="#home" aria-label="Facebook">f</a>
-                <a href="#home" aria-label="Twitter">𝕏</a>
-                <a href="#home" aria-label="LinkedIn">in</a>
-                <a href="#home" aria-label="YouTube">▶</a>
-              </div>
             </div>
             <div className="landing-footer-column">
               <h3>Quick Links</h3><a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#contact">Contact</a>
@@ -212,8 +248,6 @@ export default function Home() {
             </div>
             <div className="landing-footer-column landing-contact">
               <h3>Contact Us</h3>
-              <a href="tel:+923001234567"><Phone /> +92 300 123 4567</a>
-              <a href="mailto:info@libraryhub.com"><Mail /> info@libraryhub.com</a>
               <span><MapPin /> Karachi, Pakistan</span>
             </div>
           </div>

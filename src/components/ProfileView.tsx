@@ -10,7 +10,7 @@ import {
   type Profile,
 } from "@/store/profileStore";
 import { useAuthStore } from "@/store/authStore";
-import { Upload } from "lucide-react";
+// import { Upload } from "lucide-react";
 // @ts-expect-error This JavaScript service does not have a TypeScript declaration.
 import { updateStudentProfile } from "@/services/studentProfileService";
 
@@ -27,9 +27,9 @@ export function ProfileView({ role }: { role: "admin" | "student" }) {
   const initial: Profile = {
     name: currentUser?.name ?? "",
     email: currentUser?.email ?? "",
-    phone: "",
-    department: currentUser?.department ?? "",
-    avatar: "",
+    // phone: "",
+    // department: currentUser?.department ?? "",
+    // avatar: "",
   };
 
   useEffect(() => {
@@ -44,24 +44,24 @@ export function ProfileView({ role }: { role: "admin" | "student" }) {
 
   const [name, setName] = useState(p.name);
   const [email, setEmail] = useState(p.email);
-  const [phone, setPhone] = useState(p.phone);
-  const [department, setDepartment] = useState(p.department ?? "");
-  const [avatar, setAvatar] = useState(p.avatar);
+  // const [phone, setPhone] = useState(p.phone);
+  // const [department, setDepartment] = useState(p.department ?? "");
+  // const [avatar, setAvatar] = useState(p.avatar);
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
     setName(p.name);
     setEmail(p.email);
-    setPhone(p.phone);
-    setDepartment(p.department ?? "");
-    setAvatar(p.avatar);
+    // setPhone(p.phone);
+    // setDepartment(p.department ?? "");
+    // setAvatar(p.avatar);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     stored?.name,
     stored?.email,
-    stored?.phone,
-    stored?.department,
-    stored?.avatar,
+    // stored?.phone,
+    // stored?.department,
+    // stored?.avatar,
     userId,
   ]);
 
@@ -80,7 +80,7 @@ export function ProfileView({ role }: { role: "admin" | "student" }) {
 
     const reader = new FileReader();
 
-    reader.onload = () => setAvatar(String(reader.result ?? ""));
+    // reader.onload = () => setAvatar(String(reader.result ?? ""));
     reader.readAsDataURL(file);
   };
 
@@ -92,9 +92,9 @@ export function ProfileView({ role }: { role: "admin" | "student" }) {
     const profileData = {
       name: name.trim(),
       email: email.trim(),
-      phone: phone.trim(),
-      ...(role === "student" ? { department: department.trim() } : {}),
-      avatar,
+      // phone: phone.trim(),
+      // ...(role === "student" ? { department: department.trim() } : {}),
+      // avatar,
     };
 
     try {
@@ -104,19 +104,19 @@ export function ProfileView({ role }: { role: "admin" | "student" }) {
         const student = await updateStudentProfile({
           name: profileData.name,
           email: profileData.email,
-          department: profileData.department,
+          // department: profileData.department,
         });
 
         updateProfile(userId, {
           ...profileData,
           name: student.Name,
           email: student.Email,
-          department: student.Department,
+          // department: student.Department,
         });
 
         setName(student.Name);
         setEmail(student.Email);
-        setDepartment(student.Department ?? "");
+        // setDepartment(student.Department ?? "");
       } else {
         updateProfile(userId, profileData);
       }
@@ -144,7 +144,10 @@ export function ProfileView({ role }: { role: "admin" | "student" }) {
       <Card className="p-6">
         <div className="flex items-center gap-4 mb-6">
           <div className="relative">
-            {avatar ? (
+            <div className="h-16 w-16 rounded-full bg-gradient-to-br from-primary to-primary-glow flex items-center justify-center text-primary-foreground font-semibold">
+              {initials}
+            </div>
+            {/* {avatar ? (
               <img
                 src={avatar}
                 alt="Profile avatar"
@@ -154,7 +157,7 @@ export function ProfileView({ role }: { role: "admin" | "student" }) {
               <div className="h-16 w-16 rounded-full bg-gradient-to-br from-primary to-primary-glow flex items-center justify-center text-primary-foreground font-semibold">
                 {initials}
               </div>
-            )}
+            )} */}
           </div>
 
           <div className="flex-1">
@@ -162,7 +165,7 @@ export function ProfileView({ role }: { role: "admin" | "student" }) {
             <p className="text-sm text-muted-foreground">{email || "—"}</p>
 
             <div className="mt-2 flex gap-2">
-              <Button
+              {/* <Button
                 type="button"
                 size="sm"
                 variant="outline"
@@ -170,9 +173,9 @@ export function ProfileView({ role }: { role: "admin" | "student" }) {
               >
                 <Upload className="h-3.5 w-3.5 mr-1.5" />
                 {avatar ? "Change photo" : "Upload photo"}
-              </Button>
+              </Button> */}
 
-              {avatar && (
+              {/* {avatar && (
                 <Button
                   type="button"
                   size="sm"
@@ -181,7 +184,7 @@ export function ProfileView({ role }: { role: "admin" | "student" }) {
                 >
                   Remove
                 </Button>
-              )}
+              )} */}
 
               <input
                 ref={fileRef}
@@ -214,7 +217,7 @@ export function ProfileView({ role }: { role: "admin" | "student" }) {
             />
           </div>
 
-          {role === "student" && (
+          {/* {role === "student" && (
             <div className="grid gap-2">
               <Label>Department</Label>
               <Input
@@ -222,16 +225,16 @@ export function ProfileView({ role }: { role: "admin" | "student" }) {
                 onChange={(e) => setDepartment(e.target.value)}
               />
             </div>
-          )}
+          )} */}
 
-          <div className="grid gap-2">
+          {/* <div className="grid gap-2">
             <Label>Phone</Label>
             <Input
               placeholder="+92 300 0000000"
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
             />
-          </div>
+          </div> */}
 
           <Button type="submit" disabled={saving}>
             {saving ? "Saving..." : "Save changes"}
